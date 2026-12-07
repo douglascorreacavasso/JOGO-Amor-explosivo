@@ -4,7 +4,7 @@ Pedido do Douglas: analisar a dinâmica, as instruções e as falas; achar e cor
 
 **Quem fez:** todo o trabalho desta revisão (detecção e correção) foi feito pelo **Claude**. Na coluna "Como foi achado": *leitura* = lendo o código linha a linha; *robô* = teste automático de estresse; *print* = olhando a tela do jogo rodando no navegador (PC e celular emulado); *medição* = bancada de desempenho.
 
-Backup do jogo antes de qualquer mudança: `E:\BACKUP_JOGO_AMOR_EXPLOSIVO\15NOV_antes_claude`.
+Backup do jogo antes de qualquer mudança: `E:\PROJETOS NERAEL\36 - Jogo Amor Explosivo\BACKUPS\15NOV_antes_claude`.
 
 ---
 
