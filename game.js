@@ -30,6 +30,8 @@ const RECORDE_INF_KEY='amorExplosivo_recorde_infinito', MIGROU_KEY='amorExplosiv
 function _ls(){ try{ return typeof localStorage==='undefined'?null:localStorage; }catch(e){ return null; } }
 function _modo(m){ return m==='infinite'?'infinite':'adventure'; }
 function saveProgress(lvOverride){ try{ const L=_ls(); if(!L)return; const m=_modo(mode), lv=lvOverride||level;
+  const prior=lerSave(SAVE_KEYS[m]);
+  if(prior && prior.mode===m && prior.level>lv && !guardaAntes(m)) return false;
   L.setItem(SAVE_KEYS[m], JSON.stringify({v:34,mode:m,level:lv,lives,deepest,deaths,seed:runSeed,seen,ts:Date.now()}));
   if(m==='infinite'){ const r=saveInt(L.getItem(RECORDE_INF_KEY)), top=Math.max(lv|0,deepest|0); if(!(r>=top)) L.setItem(RECORDE_INF_KEY,String(top)); }
   }catch(e){} }
@@ -58,12 +60,25 @@ function loadProgress(m){ migraSaveAntigo();
   if(!sv){ const L=_ls(); let feita=false; try{ feita=!!(L&&L.getItem(MIGROU_KEY)); }catch(e){}
     if(!feita){ const velho=lerSave(SAVE_KEY); if(velho && velho.mode===m) sv=velho; } }   // navegador que não deixa gravar: lê o antigo direto
   return sv; }
-function guardaAntes(m){ try{ const L=_ls(); if(!L) return; const raw=L.getItem(SAVE_KEYS[m]); if(raw && lerSave(SAVE_KEYS[m])) L.setItem(SAVE_KEYS[m]+'_antes', raw); }catch(e){} }
-function clearProgress(m){ m=_modo(m||mode); guardaAntes(m);
-  try{ const L=_ls(); if(!L) return; L.removeItem(SAVE_KEYS[m]); const velho=lerSave(SAVE_KEY); if(velho && velho.mode===m) L.removeItem(SAVE_KEY); }catch(e){} }
+function guardaAntes(m){ try{
+  const L=_ls(); if(!L) return false; m=_modo(m);
+  const key=SAVE_KEYS[m], raw=L.getItem(key), prior=raw?limpaSave(JSON.parse(raw)):null;
+  const oldRaw=L.getItem(SAVE_KEY), old=oldRaw?lerSave(SAVE_KEY):null;
+  const candidates=[{raw,sv:prior},{raw:oldRaw,sv:old}].filter(x=>x.sv&&x.sv.mode===m);
+  candidates.sort((a,b)=>b.sv.level-a.sv.level||b.sv.deepest-a.sv.deepest);
+  if(!candidates.length) return true;
+  const best=candidates[0], backup=lerSave(key+'_antes');
+  if(backup&&backup.mode===m&&(backup.level>best.sv.level||(backup.level===best.sv.level&&backup.deepest>=best.sv.deepest))) return true;
+  L.setItem(key+'_antes',best.raw);
+  return L.getItem(key+'_antes')===best.raw;
+}catch(e){return false;} }
+function clearProgress(m){ m=_modo(m||mode); if(!guardaAntes(m))return false;
+  try{ const L=_ls(); if(!L) return false; const velho=lerSave(SAVE_KEY);
+    if(velho && velho.mode===m) L.removeItem(SAVE_KEY); L.removeItem(SAVE_KEYS[m]); return true;
+  }catch(e){return false;} }
 // nível que dá para recuperar: o save de antes de recomeçar/apagar, ou (Infinito) o recorde e o histórico do grafo de experiência
 function recuperavel(m, sv){ let melhor=null;
-  const b=lerSave(SAVE_KEYS[m]+'_antes'); if(b && (!sv || b.level>sv.level)) melhor={level:b.level, de:'antes', sv:b};
+  const b=lerSave(SAVE_KEYS[m]+'_antes'); if(b && b.mode===m && (!sv || b.level>sv.level)) melhor={level:b.level, de:'antes', sv:b};
   if(m==='infinite'){ let r=0; try{ const L=_ls(); r=saveInt(L&&L.getItem(RECORDE_INF_KEY)); }catch(e){} r=Math.max(r>0?r:0, (G('maiorFase','infinite')|0));
     r=Math.min(r,LEVEL_CAP); if(r>1 && (!sv || r>sv.level) && (!melhor || r>melhor.level)) melhor={level:r, de:'historico'}; }
   return melhor; }
@@ -2210,7 +2225,7 @@ function confirmarZerar(m, sv){
     '<p>O '+NOME_MODO[m]+' volta ao nível 1 e você perde o <b>nível '+sv.level+'</b>.</p>'+
     '<div class="contWrap">'+BTN('znao','NÃO, CONTINUAR NO '+sv.level,'cont',true)+'</div>'+
     BTN('zsim','Sim, apagar e começar do zero','ghost'),'menu-screen');
-  on('znao',()=>continuarSave(sv)); on('zsim',()=>{ clearProgress(m); comecarDoZero(m); }); }
+  on('znao',()=>continuarSave(sv)); on('zsim',()=>{ if(!clearProgress(m)){ showScreen('<h1>Progresso preservado</h1><p>Não foi possível confirmar o backup. Libere espaço ou permita o armazenamento antes de recomeçar.</p>'+BTN('volta','VOLTAR AO MENU','',true),'menu-screen'); on('volta',showMenu); return; } comecarDoZero(m); }); }
 function showMenu(){ state='menu';
   const sa=loadProgress('adventure'), si=loadProgress('infinite');
   const lista=[['infinite',si],['adventure',sa]].filter(x=>x[1]).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
