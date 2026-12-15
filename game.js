@@ -30,7 +30,7 @@ const RECORDE_INF_KEY='amorExplosivo_recorde_infinito', MIGROU_KEY='amorExplosiv
 function _ls(){ try{ return typeof localStorage==='undefined'?null:localStorage; }catch(e){ return null; } }
 function _modo(m){ return m==='infinite'?'infinite':'adventure'; }
 function saveProgress(lvOverride){ try{ const L=_ls(); if(!L)return; const m=_modo(mode), lv=lvOverride||level;
-  const prior=lerSave(SAVE_KEYS[m]);
+  const prior=decodeSave(L.getItem(SAVE_KEYS[m]));
   if(prior && prior.mode===m && prior.level>lv && !guardaAntes(m)) return false;
   L.setItem(SAVE_KEYS[m], JSON.stringify({v:34,mode:m,level:lv,lives,deepest,deaths,seed:runSeed,seen,ts:Date.now()}));
   if(m==='infinite'){ const r=saveInt(L.getItem(RECORDE_INF_KEY)), top=Math.max(lv|0,deepest|0); if(!(r>=top)) L.setItem(RECORDE_INF_KEY,String(top)); }
@@ -49,21 +49,22 @@ function limpaSave(o){
   return { v:o.v, mode:o.mode==='infinite'?'infinite':'adventure', level,
     lives:(li>=1&&li<=3)?li:3, deepest:clamp(dp>=1?dp:level,level,LEVEL_CAP), deaths:dt>=0?Math.min(dt,1e9):0,
     seed:(o.seed!=null && sd>=0)?(sd>>>0):(typeof o.seed==='number'&&isFinite(o.seed)?(o.seed>>>0):null), seen, ts:ts>=0?ts:0 }; }
-function lerSave(chave){ try{ const L=_ls(); if(!L) return null; const s=L.getItem(chave); return s?limpaSave(JSON.parse(s)):null; }catch(e){ return null; } }
+function decodeSave(raw){ try{return raw?limpaSave(JSON.parse(raw)):null;}catch(e){return null;} }
+function lerSave(chave){ try{ const L=_ls(); return L?decodeSave(L.getItem(chave)):null; }catch(e){ return null; } }
 function migraSaveAntigo(){ try{ const L=_ls(); if(!L || L.getItem(MIGROU_KEY)) return; const raw=L.getItem(SAVE_KEY), velho=raw?lerSave(SAVE_KEY):null;
   if(velho && !L.getItem(SAVE_KEYS[velho.mode])) L.setItem(SAVE_KEYS[velho.mode], raw);
   L.setItem(MIGROU_KEY,'1'); }catch(e){} }
 // loadProgress('infinite') ou loadProgress('adventure'); sem modo devolve o mais recente dos dois.
 function loadProgress(m){ migraSaveAntigo();
   if(!m){ const a=loadProgress('adventure'), b=loadProgress('infinite'); if(a&&b) return (b.ts||0)>(a.ts||0)?b:a; return a||b; }
-  m=_modo(m); let sv=lerSave(SAVE_KEYS[m]);
+  m=_modo(m); let sv=lerSave(SAVE_KEYS[m]); if(sv&&sv.mode!==m)sv=null;
   if(!sv){ const L=_ls(); let feita=false; try{ feita=!!(L&&L.getItem(MIGROU_KEY)); }catch(e){}
     if(!feita){ const velho=lerSave(SAVE_KEY); if(velho && velho.mode===m) sv=velho; } }   // navegador que não deixa gravar: lê o antigo direto
   return sv; }
 function guardaAntes(m){ try{
   const L=_ls(); if(!L) return false; m=_modo(m);
-  const key=SAVE_KEYS[m], raw=L.getItem(key), prior=raw?limpaSave(JSON.parse(raw)):null;
-  const oldRaw=L.getItem(SAVE_KEY), old=oldRaw?lerSave(SAVE_KEY):null;
+  const key=SAVE_KEYS[m], raw=L.getItem(key), prior=decodeSave(raw);
+  const oldRaw=L.getItem(SAVE_KEY), old=decodeSave(oldRaw);
   const candidates=[{raw,sv:prior},{raw:oldRaw,sv:old}].filter(x=>x.sv&&x.sv.mode===m);
   candidates.sort((a,b)=>b.sv.level-a.sv.level||b.sv.deepest-a.sv.deepest);
   if(!candidates.length) return true;
