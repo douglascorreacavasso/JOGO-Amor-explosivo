@@ -1,0 +1,17 @@
+name: Amor Explosivo - proteção de saves
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/testar_backup.cjs
+      - run: node _modos_test.js
+      - run: node _modos_test.js historico
+      - run: node _save_test.js
