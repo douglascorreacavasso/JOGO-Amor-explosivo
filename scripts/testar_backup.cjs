@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('game.js','utf8');
+const prefix=src.slice(src.indexOf('const SAVE_KEY='),src.indexOf('const cv='));
+const S={};let failBackup=false,failRead=false;
+const ctx=vm.createContext({localStorage:{getItem(k){if(failRead)throw Error('read');return S[k]??null},setItem(k,v){if(failBackup&&k.endsWith('_antes'))throw Error('quota');S[k]=String(v)},removeItem(k){delete S[k]}},G:()=>0,Date,Math});
+vm.runInContext('const LEVEL_CAP=1000; const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));let mode="adventure",level=1,lives=3,deepest=1,deaths=0,runSeed=1,seen={};'+prefix,ctx);
+const run=s=>vm.runInContext(s,ctx),A='amorExplosivo_save_aventura_v3',I='amorExplosivo_save_infinito_v3';
+const save=(mode,level)=>JSON.stringify({mode,level,deepest:level,lives:3,seed:1});
+S[A]=save('adventure',90);S[I]=save('infinite',57);
+failBackup=true;assert.equal(run('clearProgress("adventure")'),false);assert.equal(S[A],save('adventure',90));
+run('saveProgress(1)');assert.equal(S[A],save('adventure',90));assert.equal(S[I],save('infinite',57));
+failBackup=false;assert.equal(run('clearProgress("adventure")'),true);assert.equal(S[A+'_antes'],save('adventure',90));
+S[A]=save('adventure',2);assert.equal(run('clearProgress("adventure")'),true);assert.equal(S[A+'_antes'],save('adventure',90));
+S[A]=save('infinite',111);assert.equal(run('loadProgress("adventure")'),null);
+S[A]=save('adventure',60);failRead=true;run('saveProgress(1)');failRead=false;assert.equal(S[A],save('adventure',60));
+assert.equal(S[I],save('infinite',57));
+console.log('PASS: quota, reset, lower-level save, highest backup, mode mismatch and read failure');
