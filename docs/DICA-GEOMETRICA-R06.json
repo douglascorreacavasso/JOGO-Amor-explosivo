@@ -1,0 +1,1126 @@
+{
+  "schema": "amor-explosivo-r06-dica-geometrica/1",
+  "train": [
+    6,
+    7,
+    9,
+    11,
+    12,
+    13,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "hold": [
+    31,
+    32,
+    33,
+    35,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50
+  ],
+  "seedsTreino": [
+    107,
+    731
+  ],
+  "seedsReserva": [
+    2027,
+    2903
+  ],
+  "observacoes": 481,
+  "elegiveis": 144,
+  "semAlvo": 0,
+  "abstencoes": 0,
+  "baseline": {
+    "passos": 1388,
+    "consultas": 194
+  },
+  "candidato": {
+    "passos": 1388,
+    "consultas": 296
+  },
+  "grafo": {
+    "nos": 158,
+    "arestas": 877,
+    "eventos": 769,
+    "arestas_novas": 877,
+    "episodios_novos": 144
+  },
+  "memoria": {
+    "vao-estreita-baixa": {
+      "n": 35,
+      "ok": 34
+    },
+    "alinha-larga-alta": {
+      "n": 146,
+      "ok": 142
+    },
+    "alinha-larga-baixa": {
+      "n": 85,
+      "ok": 85
+    },
+    "vao-larga-baixa": {
+      "n": 33,
+      "ok": 32
+    },
+    "alinha-estreita-alta": {
+      "n": 77,
+      "ok": 76
+    },
+    "alinha-estreita-baixa": {
+      "n": 34,
+      "ok": 34
+    },
+    "vao-larga-alta": {
+      "n": 42,
+      "ok": 41
+    },
+    "vao-estreita-alta": {
+      "n": 29,
+      "ok": 29
+    }
+  },
+  "results": [
+    {
+      "level": 31,
+      "seed": 2027,
+      "plataformas": 509,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 31,
+      "seed": 2903,
+      "plataformas": 548,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 9
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 32,
+      "seed": 2027,
+      "plataformas": 585,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 4,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 7,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 32,
+      "seed": 2903,
+      "plataformas": 546,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 9
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 9
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 4,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 9
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 33,
+      "seed": 2027,
+      "plataformas": 564,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 12
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 4,
+          "candidato": 4,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 8,
+          "candidato": 5,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        }
+      ]
+    },
+    {
+      "level": 33,
+      "seed": 2903,
+      "plataformas": 570,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        }
+      ]
+    },
+    {
+      "level": 35,
+      "seed": 2027,
+      "plataformas": 566,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 4,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 10
+        }
+      ]
+    },
+    {
+      "level": 35,
+      "seed": 2903,
+      "plataformas": 536,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 3,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 5,
+          "candidato": 5,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 7,
+          "passos": 10
+        }
+      ]
+    },
+    {
+      "level": 36,
+      "seed": 2027,
+      "plataformas": 407,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 3,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        }
+      ]
+    },
+    {
+      "level": 36,
+      "seed": 2903,
+      "plataformas": 564,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 3,
+          "candidato": 3,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        }
+      ]
+    },
+    {
+      "level": 38,
+      "seed": 2027,
+      "plataformas": 605,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 3,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 38,
+      "seed": 2903,
+      "plataformas": 619,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 9
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 5,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 3,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "seed": 2027,
+      "plataformas": 529,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 3,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 12
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 3,
+          "candidato": 3,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 6,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 1,
+          "passos": 11
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "seed": 2903,
+      "plataformas": 583,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 7,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 10
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 10
+        }
+      ]
+    },
+    {
+      "level": 42,
+      "seed": 2027,
+      "plataformas": 583,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        }
+      ]
+    },
+    {
+      "level": 42,
+      "seed": 2903,
+      "plataformas": 595,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 5,
+          "candidato": 5,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 3,
+          "candidato": 3,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        }
+      ]
+    },
+    {
+      "level": 44,
+      "seed": 2027,
+      "plataformas": 565,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 8,
+          "candidato": 9,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 44,
+      "seed": 2903,
+      "plataformas": 521,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 9
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 7,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 46,
+      "seed": 2027,
+      "plataformas": 682,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 46,
+      "seed": 2903,
+      "plataformas": 506,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 8
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 8
+        }
+      ]
+    },
+    {
+      "level": 48,
+      "seed": 2027,
+      "plataformas": 495,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        }
+      ]
+    },
+    {
+      "level": 48,
+      "seed": 2903,
+      "plataformas": 557,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 12
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 3,
+          "passos": 12
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "seed": 2027,
+      "plataformas": 621,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 12
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 2,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "seed": 2903,
+      "plataformas": 604,
+      "inspected": [
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 2,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 9,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 12
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        },
+        {
+          "status": "sugestao_geometrica",
+          "baseline": 1,
+          "candidato": 1,
+          "passos": 11
+        }
+      ]
+    }
+  ]
+}

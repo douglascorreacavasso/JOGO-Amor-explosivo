@@ -1,0 +1,3 @@
+Node 24.24.0 Linux
+Bancada geométrica R06: PASS (24 mapas treino, 24 reserva, 144 origens reserva)
+Trecho geométrico de _test.js original: PASS (fases 1–200, falhas topo=0, máximo 900 plataformas).
